@@ -27,5 +27,5 @@ select
     o.num_of_item,
     coalesce(ia.item_count, 0) as item_count,
     coalesce(ia.revenue, 0) as revenue
-from orders o
-left join item_agg ia on o.order_id = ia.order_id
+from orders as o
+left join item_agg as ia on o.order_id = ia.order_id

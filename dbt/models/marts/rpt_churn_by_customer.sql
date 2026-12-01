@@ -20,5 +20,5 @@ select
     s.churn_score,
     s.is_churned_label,
     s.scored_at
-from customers c
-inner join scores s on c.user_id = s.user_id
+from customers as c
+inner join scores as s on c.user_id = s.user_id

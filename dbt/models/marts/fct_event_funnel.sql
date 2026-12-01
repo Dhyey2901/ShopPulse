@@ -6,10 +6,21 @@ with events as (
 ),
 
 funnel_stages as (
-    select 'home' as event_type, 1 as stage_order
-    union all select 'product', 2
-    union all select 'cart', 3
-    union all select 'purchase', 4
+    select
+        'home' as event_type,
+        1 as stage_order
+    union all
+    select
+        'product' as event_type,
+        2 as stage_order
+    union all
+    select
+        'cart' as event_type,
+        3 as stage_order
+    union all
+    select
+        'purchase' as event_type,
+        4 as stage_order
 )
 
 select
@@ -17,6 +28,6 @@ select
     f.stage_order,
     count(distinct e.user_id) as distinct_users,
     count(*) as event_count
-from funnel_stages f
-left join events e on e.event_type = f.event_type
+from funnel_stages as f
+left join events as e on f.event_type = e.event_type
 group by 1, 2

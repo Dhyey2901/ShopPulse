@@ -11,9 +11,9 @@ category_purchases as (
         o.user_id,
         p.category,
         count(*) as purchase_count
-    from {{ ref('stg_order_items') }} oi
-    inner join {{ ref('stg_orders') }} o on oi.order_id = o.order_id
-    inner join {{ ref('stg_products') }} p on oi.product_id = p.product_id
+    from {{ ref('stg_order_items') }} as oi
+    inner join {{ ref('stg_orders') }} as o on oi.order_id = o.order_id
+    inner join {{ ref('stg_products') }} as p on oi.product_id = p.product_id
     group by 1, 2
 ),
 
@@ -38,5 +38,5 @@ select
         c.lifetime_orders = 0
         or date_diff(current_date(), date(c.last_order_date), day) > 90
     ) as is_churned
-from customers c
-left join category_agg ca on c.user_id = ca.user_id
+from customers as c
+left join category_agg as ca on c.user_id = ca.user_id

@@ -2,6 +2,9 @@
 dialect = bigquery
 templater = jinja
 max_line_length = 120
+# ST06 (column order) is off: models use positional GROUP BY 1, 2, so
+# reordering select columns would silently change grouping keys.
+exclude_rules = structure.column_order
 
 [sqlfluff:indentation]
 tab_space_size = 4

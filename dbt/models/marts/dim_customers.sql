@@ -32,5 +32,5 @@ select
     oa.last_order_date,
     coalesce(oa.lifetime_orders, 0) as lifetime_orders,
     coalesce(oa.lifetime_revenue, 0) as lifetime_revenue
-from users u
-left join order_agg oa on u.user_id = oa.user_id
+from users as u
+left join order_agg as oa on u.user_id = oa.user_id

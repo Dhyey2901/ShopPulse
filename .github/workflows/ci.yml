@@ -27,10 +27,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install sqlfluff
-        run: pip install sqlfluff sqlfluff-templater-dbt
+        run: pip install "sqlfluff==4.5.0"
       - name: Run sqlfluff
         run: sqlfluff lint dbt/models --dialect bigquery
-        continue-on-error: true
 
   test-python:
     runs-on: ubuntu-latest
